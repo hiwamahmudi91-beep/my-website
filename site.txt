@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>نام کسب‌و‌کارت — طراحی مدرن</title>
+  <meta name="description" content="سایت نمونه — طراحی مدرن، واکنش‌گرا و سبک." />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#6ee7b7;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --maxw:1100px;
+      --gap:20px;
+      --ff: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    /* basic reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:var(--ff);
+      background:
+        radial-gradient(1200px 400px at 10% 10%, rgba(110,231,183,0.06), transparent 8%),
+        linear-gradient(180deg, #031021 0%, #071225 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.6;
+      padding:30px 18px;
+    }
+    .container{max-width:var(--maxw);margin:0 auto;padding:30px;border-radius:18px;}
+    /* nav */
+    header{position:sticky;top:18px;z-index:50}
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:var(--gap);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:12px 16px;border-radius:14px;backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+    }
+    .brand{display:flex;gap:12px;align-items:center;font-weight:700}
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);
+      display:grid;place-items:center;font-weight:800;color:#04202a;
+      box-shadow: 0 6px 18px rgba(110,231,183,0.07);
+    }
+    nav ul{display:flex;gap:12px;list-style:none}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:10px;font-size:15px}
+    nav a:hover{color:var(--accent);background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent),#60a5fa);color:#04202a;padding:8px 12px;border-radius:10px;font-weight:700}
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:center;margin-top:28px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:var(--radius)}
+    h1{font-size:34px;margin-bottom:12px;line-height:1.05}
+    p.lead{color:var(--muted);margin-bottom:18px}
+    .buttons{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#50b7ff);color:#04202a}
+    .btn-ghost{border:1px solid rgba(255,255,255,0.06);color:var(--muted);background:transparent}
+    /* feature list */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .feature{background:rgba(255,255,255,0.02);padding:12px;border-radius:12px}
+    .feature h4{font-size:15px;margin-bottom:8px}
+    .muted{color:var(--muted);font-size:14px}
+    /* preview card */
+    .preview{
+      height:320px;border-radius:12px;background:
+      linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:flex;flex-direction:column;gap:12px;overflow:hidden;padding:14px;
+    }
+    .preview .screen{flex:1;border-radius:10px;background:linear-gradient(180deg,#021123,#081726);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+    /* portfolio */
+    .portfolio{margin-top:34px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+    /* contact */
+    .contact{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:30px;align-items:start}
+    form{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px}
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:120px;resize:vertical}
+    .foot{margin-top:20px;color:var(--muted);font-size:14px}
+    footer{margin-top:36px;text-align:center;color:var(--muted);font-size:13px}
+    /* utilities */
+    .row{display:flex;gap:12px;align-items:center}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02)}
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding-bottom:6px}
+      .contact{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      nav ul{display:none}
+      .nav .mobile-toggle{display:block}
+    }
+    @media (max-width:560px){
+      .features{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      h1{font-size:26px}
+    }
+    /* mobile toggle */
+    .mobile-toggle{display:none;background:transparent;border:0;color:var(--muted);font-weight:700}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav" role="navigation" aria-label="Main navigation">
+        <div class="brand">
+          <div class="logo">HN</div>
+          <div>
+            <div style="font-size:15px">نام کسب‌و‌کار شما</div>
+            <div style="font-size:12px;color:var(--muted)">راه‌حل‌های دیجیتال مدرن</div>
+          </div>
+        </div>
+
+        <nav aria-label="سایت">
+          <ul>
+            <li><a href="#home">خانه</a></li>
+            <li><a href="#services">خدمات</a></li>
+            <li><a href="#work">نمونه‌کار</a></li>
+            <li><a href="#contact">تماس</a></li>
+          </ul>
+        </nav>
+
+        <div class="row">
+          <a class="cta" href="#contact">درخواست پروژه</a>
+          <button class="mobile-toggle" aria-expanded="false" onclick="toggleMenu()">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="home" class="hero" aria-labelledby="hero-title">
+        <div class="hero-card">
+          <h1 id="hero-title">سایت حرفه‌ای برای رشد کسب‌و‌کارت</h1>
+          <p class="lead">طراحی واکنش‌گرا، سرعت بالا و تجربه کاربری واضح — آماده برای موبایل و دسکتاپ.</p>
+
+          <div class="buttons">
+            <a class="btn btn-primary" href="#contact">شروع پروژه</a>
+            <a class="btn btn-ghost" href="#work">مشاهده نمونه‌کار</a>
+          </div>
+
+          <div class="features" style="margin-top:18px">
+            <div class="feature">
+              <h4>طراحی واکنش‌گرا</h4>
+              <div class="muted">نمایش عالی روی موبایل و دسکتاپ</div>
+            </div>
+            <div class="feature">
+              <h4>سرعت بالا</h4>
+              <div class="muted">بهینه‌سازی تصاویر و لِیزی لود</div>
+            </div>
+            <div class="feature">
+              <h4>سئو پایه</h4>
+              <div class="muted">ساختار منطقی HTML و متا تگ‌ها</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="preview" aria-hidden="false">
+          <div style="display:flex;gap:10px;align-items:center">
+            <div class="tag">UI/UX</div>
+            <div class="tag">Performance</div>
+            <div style="flex:1"></div>
+            <div class="muted" style="font-size:12px">نسخه نمونه</div>
+          </div>
+
+          <div class="screen">
+            <div style="text-align:center">
+              <div style="font-weight:700;font-size:18px">پیش‌نمایش سایت</div>
+              <div style="margin-top:8px;color:var(--muted)">تصویر، اسکرین‌شات یا کامپوننت</div>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content:space-between">
+            <div class="muted">طراحی: مدرن · قابل توسعه</div>
+            <div class="muted">زمان پیاده‌سازی: متغیر</div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- PORTFOLIO -->
+      <section id="work" class="portfolio" aria-labelledby="work-title">
+        <h2 id="work-title" style="margin-bottom:12px">نمونه‌کار</h2>
+        <div class="grid">
+          <div class="card">
+            <img src="https://picsum.photos/600/400?random=1" alt="نمونه‌کار ۱">
+            <h4>طراحی سایت فروشگاهی</h4>
+            <div class="muted">فروشگاه آنلاین با تجربه خرید ساده</div>
+          </div>
+          <div class="card">
+            <img src="https://picsum.photos/600/400?random=2" alt="نمونه‌کار ۲">
+            <h4>تک‌صفحه شرکتی</h4>
+            <div class="muted">معرفی خدمات و تماس</div>
+          </div>
+          <div class="card">
+            <img src="https://picsum.photos/600/400?random=3" alt="نمونه‌کار ۳">
+            <h4>پلتفرم خدماتی</h4>
+            <div class="muted">داشبورد و صفحات داخلی</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <div>
+          <h3 id="contact-title">درخواست مشاوره یا پروژه</h3>
+          <p class="muted foot">فرم را پر کن تا یک پروپوزال اولیه برات آماده کنم. (این فرم فقط با mailto نمونه‌سازیه — برای فرم واقعی نیاز به back-end داریم.)</p>
+
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <label for="name">نام و نام‌خانوادگی</label>
+            <input id="name" name="name" required placeholder="مثال: علی رضایی">
+
+            <label for="email">ایمیل</label>
+            <input id="email" name="email" type="email" required placeholder="name@example.com">
+
+            <label for="message">شرح پروژه</label>
+            <textarea id="message" name="message" required placeholder="موضوع، بودجه حدودی، مهلت مدنظر"></textarea>
+
+            <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+              <button type="submit" class="btn btn-primary">ارسال</button>
+              <button type="button" class="btn btn-ghost" onclick="resetForm()">ریست</button>
+            </div>
+          </form>
+
+          <div class="foot" style="margin-top:14px">
+            ایمیل: <a href="mailto:hello@example.com" style="color:var(--accent);text-decoration:none">hello@example.com</a><br>
+            تلفن: <span class="muted">0912-xxx-xxxx</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h4>خدمات پیشنهادی</h4>
+          <ul style="margin-top:8px;color:var(--muted);list-style:disc;padding-left:18px">
+            <li>طراحی و توسعه فرانت‌اند</li>
+            <li>فروشگاه آنلاین (WooCommerce / Shopify)</li>
+            <li>پیاده‌سازی فرم و API</li>
+          </ul>
+
+          <div style="margin-top:18px">
+            <h4>قیمت‌گذاری نمونه</h4>
+            <div class="muted">از پروژه‌های کوچک تا سازمانی — پیشنهادی رایگان بعد از بررسی نیازها</div>
+          </div>
+        </aside>
+      </section>
+
+    </main>
+
+    <footer>
+      ساخته شده با ♥ — © <span id="year"></span> نام کسب‌وکار شما
+    </footer>
+  </div>
+
+  <script>
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function toggleMenu(){
+      // (در نسخه ساده ناوبری پنهان برای موبایل) — این تابع قابل توسعه است
+      const nav = document.querySelector('nav ul');
+      const btn = document.querySelector('.mobile-toggle');
+      if(!nav) return;
+      const hidden = nav.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!hidden));
+    }
+
+    function resetForm(){
+      document.getElementById('contactForm').reset();
+    }
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('name').value || '');
+      const email = encodeURIComponent(document.getElementById('email').value || '');
+      const message = encodeURIComponent(document.getElementById('message').value || '');
+      // نمونه ارسال با mailto — در عمل بهتر است از API یا سرویس فرم استفاده کنید
+      const subject = encodeURIComponent('درخواست پروژه از سایت — ' + name);
+      const body = `نام: ${name}%0D%0Aایمیل: ${email}%0D%0A%0D%0A${message}`;
+      window.location.href = `mailto:hello@example.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
